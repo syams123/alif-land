@@ -1,9 +1,9 @@
-import {useState,useRef,useEffect,lazy,Suspense} from 'react';
+import {useState,useEffect,lazy,Suspense} from 'react';
 import {Hijaiyah} from './hijaiyah';
 import {Playground} from './playground';
 import {Studio} from './studio';
 import {Ranking,autoSync} from './ranking';
-import {musicEnabled,setMusicEnabled} from './audio';
+import {musicEnabled,setMusicEnabled,setScene,effect,volume,setVolume} from './audio';
 const Coloring=lazy(()=>import('./coloring').then(m=>({default:m.Coloring})));
 const locations=[
  ['Istana Hijaiyah','🕌','Kenali huruf hijaiyah','ا','Pilih huruf Alif',['ب','ا','ت'],1],
@@ -21,19 +21,20 @@ export function MapWorld({onHome}:{onHome:()=>void}){
  const [stars,setStars]=useState<number[]>(()=>[...new Set<number>(read())]),[selected,setSelected]=useState<number|null>(null),[feedback,setFeedback]=useState(''),[sound,setSound]=useState(musicEnabled),[panel,setPanel]=useState<null|'studio'|'ranking'>(null),[hint,setHint]=useState(false),[color,setColor]=useState('#ff7194');
  useEffect(()=>{autoSync();const refresh=()=>setStars(read());window.addEventListener("alif-progress-sync",refresh);return()=>window.removeEventListener("alif-progress-sync",refresh)},[selected,panel]);
 
- const audio=useRef<AudioContext|null>(null);
- function play(win=false){if(!sound)return;try{const ctx=audio.current??(audio.current=new AudioContext());void ctx.resume();(win?[523,659,784]:[440]).forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.10,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2)})}catch{}}
+ useEffect(()=>{setScene(panel?"world":selected===null?"world":"location-"+selected)},[selected,panel]);
+ const [,refreshAudio]=useState(0);
+ function play(win=false){effect(win?'win':selected===3?'pop':'tap')}
  function open(i:number){play();setFeedback('');setSelected(i)}
  function answer(i:number){if(selected===null)return;if(i!==locations[selected][6]){setFeedback('Coba lagi, kamu pasti bisa!');play();return}setFeedback('Masya Allah! Hebat sekali! ⭐');play(true);if(!stars.includes(selected)){const next=[...stars,selected];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}}
  function hijWin(){if(!stars.includes(0)){const next=[...stars,0];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}play(true)}
  if(panel)return <main className="map-shell">{panel==="studio"?<Studio onBack={()=>setPanel(null)}/>:<Ranking onBack={()=>setPanel(null)}/>}</main>;
- if(selected===0)return <main className="map-shell"><Hijaiyah onBack={()=>setSelected(null)} onWin={hijWin} sound={sound}/></main>;
+ if(selected===0)return <main className="map-shell"><Hijaiyah onBack={()=>setSelected(null)} onWin={hijWin} sound={volume("voice")>0}/></main>;
  if(selected===1)return <main className="map-shell"><Suspense fallback={<p>🎨 Membuka Rumah Pelangi…</p>}><Coloring onBack={()=>setSelected(null)} onWin={()=>{if(!stars.includes(1)){const next=[...stars,1];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}play(true)}}/></Suspense></main>;
  if(selected!==null&&selected>=2&&selected<=5)return <main className="map-shell"><Playground location={selected} onBack={()=>setSelected(null)} play={play} onWin={()=>{if(!stars.includes(selected)){const next=[...stars,selected];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}play(true)}}/></main>;
  const item=selected===null?null:locations[selected];
  return <main className="map-shell">
- <header className="map-header"><button className="round" onClick={onHome} aria-label="Kembali ke pembuka">⌂</button><div className="map-brand"><strong>Alif Land</strong><small>Dunia petualangan · v0.5.2</small></div><div className="star-count" aria-label={stars.length+' dari 8 bintang'}>⭐ {stars.length}/8</div><button className="round" aria-label={sound?'Matikan audio':'Nyalakan audio'} aria-pressed={!sound} onClick={()=>{setSound(!sound);setMusicEnabled(!sound)}}>{sound?'🔊':'🔇'}</button></header>
- <div className="map-tools"><button onClick={()=>setPanel("ranking")}>🏆 Prestasi & Ranking</button><button onClick={()=>setPanel("studio")}>🎙️ Studio Suara</button></div><div className="map-intro"><h1>Jelajahi Alif Land!</h1><p>Pilih tempat ajaib dan kumpulkan bintang.</p></div>
+ <header className="map-header"><button className="round" onClick={onHome} aria-label="Kembali ke pembuka">⌂</button><div className="map-brand"><strong>Alif Land</strong><small>Dunia petualangan · v0.5.3</small></div><div className="star-count" aria-label={stars.length+' dari 8 bintang'}>⭐ {stars.length}/8</div><button className="round" aria-label={sound?'Matikan audio':'Nyalakan audio'} aria-pressed={!sound} onClick={()=>{setSound(!sound);setMusicEnabled(!sound)}}>{sound?'🔊':'🔇'}</button></header>
+ <details className="audio-settings"><summary>🎵 Pengaturan audio</summary>{(["music","effects","voice"] as const).map((k,i)=><label key={k}>{["Musik","Efek suara","Narasi"][i]} <input type="range" min="0" max="1" step="0.05" value={volume(k)} onChange={e=>{setVolume(k,+e.target.value);refreshAudio(n=>n+1)}}/></label>)}</details><div className="map-tools"><button onClick={()=>setPanel("ranking")}>🏆 Prestasi & Ranking</button><button onClick={()=>setPanel("studio")}>🎙️ Studio Suara</button></div><div className="map-intro"><h1>Jelajahi Alif Land!</h1><p>Pilih tempat ajaib dan kumpulkan bintang.</p></div>
  <section className="map-board" style={{backgroundImage:`url(${import.meta.env.BASE_URL}assets/world.webp)`}} aria-label="Peta dunia interaktif">
  <div className="cloud cloud-one">☁</div><div className="cloud cloud-two">☁</div><div className="map-glint">✦</div>
  {locations.map((l,i)=><button className={'location loc-'+i} key={l[0]} onClick={()=>open(i)}><img className="location-art" src={import.meta.env.BASE_URL+"assets/location-"+i+".webp"} alt="" /><span className="location-icon" aria-hidden="true">{l[1]}</span><span className="location-name">{l[0]}</span><small>{stars.includes(i)?'⭐ Selesai':l[2]}</small></button>)}

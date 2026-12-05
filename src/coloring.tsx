@@ -1,3 +1,4 @@
+import {effect} from './audio';
 import {createElement,useState,useRef,useEffect,useId} from 'react';
 import {categories,legacyCategories,Picture} from './coloring-data';
 import './coloring.css';
@@ -22,7 +23,7 @@ export function Coloring({onBack,onWin}:{onBack:()=>void;onWin:()=>void}){
  const id=cat+'-'+index;
  useEffect(()=>{if(!picture)return;setStatus('');setConfirmReset(false)},[id]);
  function choose(c:number,i:number,old=false){setLegacy(old);setCat(c);setIndex(i);setGallery(false);setWork((old?oldSaved:saved)[c+'-'+i]||empty());setHistory([]);setRedo([])}
- function commit(next:Work){setHistory(h=>[...h.slice(-39),work]);setRedo([]);setWork(next);setStatus('')}
+ function commit(next:Work){effect("paint");setHistory(h=>[...h.slice(-39),work]);setRedo([]);setWork(next);setStatus('')}
  function fill(i:number){if(tool==='brush')return;if(tool==='background'){commit({...work,background:color,gradient:undefined});return}if(picture?.image&&!legacy){if(i<=0){setStatus('Untuk mewarnai latar, pilih Warna latar.');return}}commit({...work,fills:{...work.fills,[i]:tool==='erase'?'#ffffff':color}})}
  function point(ev:React.PointerEvent<SVGSVGElement>){const el=svg.current;if(!el)return [0,0];const pt=el.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=el.getScreenCTM();const v=m?pt.matrixTransform(m.inverse()):pt;return [Math.round(v.x),Math.round(v.y)]}
  function down(ev:React.PointerEvent<SVGSVGElement>){if(tool!=='brush')return;ev.preventDefault();ev.currentTarget.setPointerCapture(ev.pointerId);const [x,y]=point(ev);const d=`M${x} ${y} l.1 .1`;drawing.current={d,before:work};setWork({...work,lines:[...work.lines,{d,color,size}]})}
