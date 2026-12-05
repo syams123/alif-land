@@ -1,5 +1,5 @@
-Sprint 05.1
-Production TypeScript/Vite build passed.
-97 pictures repaired, 1905 mask components.
-Firebase live configuration and actual iPhone hardware not tested.
-PASS 1280x720: splash, map, 4 playground games + 8 locations, 97 coloring pages, undo/redo, gallery and PNG, stars, mute, offline reload, no overflow or JS errors
+Sprint 05.2
+Production build PASS.
+Focused mobile Chromium test (390x844):
+PASS voice recording with fake microphone, valid ZIP manifest and audio
+PASS mobile 390x844: gradient, undo/redo, save and PNG in all 8 categories
