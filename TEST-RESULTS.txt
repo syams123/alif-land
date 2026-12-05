@@ -1,0 +1,5 @@
+TypeScript + Vite production build: PASS
+PASS 1280x720: progress, welcome, replay, no overflow, offline reload, no JS errors
+PASS 844x390: progress, welcome, replay, no overflow, offline reload, no JS errors
+PASS 390x844: progress, welcome, replay, no overflow, offline reload, no JS errors
+Browser: Chromium headless; physical Android/iOS not tested.
