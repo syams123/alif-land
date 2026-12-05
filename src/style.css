@@ -19,3 +19,20 @@
  .stage .welcome button{font-size:clamp(12px,2.6dvh,22px);min-height:44px;padding:.4em 1em}
  .stage .welcome small{font-size:clamp(10px,1.8dvh,15px);margin-top:5px}
 }
+
+.stage .welcome{width:min(90%,540px);left:50%;right:auto;translate:-50% 0;top:auto;bottom:max(3dvh,env(safe-area-inset-bottom));background:#fffdf0;border:2px solid #fff8cf;box-shadow:0 14px 45px #173f3255;border-radius:24px}
+.welcome-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,340px)}
+.welcome-actions button{min-height:44px}
+.welcome-actions button:only-child,.welcome-guest{grid-column:1/-1}
+.welcome-actions .welcome-alt{background:#e6f6de;color:#174c35;box-shadow:0 4px 0 #82ad72}
+.welcome-actions .welcome-guest{background:transparent;box-shadow:none;border:0;color:#214d36;padding:4px;text-decoration:underline}
+.welcome-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid #ddedce;border-radius:24px;padding:28px;text-align:left;color:#1a4435;background:#fffef4;box-shadow:0 20px 65px #102b35aa}
+.welcome-dialog::backdrop{background:#132e38a8;backdrop-filter:blur(4px)}
+.welcome-dialog p{font-size:1rem;margin:12px 0;line-height:1.45}
+.welcome-dialog p:empty{display:none}
+.welcome-tag{font-size:.72rem;font-weight:900;letter-spacing:.12em;color:#40624a}
+.welcome-dialog h2{margin:8px 0}
+.welcome-close{float:right;min-width:44px;padding:0!important;background:#ecf3e7;box-shadow:none;color:#214d36}
+.welcome-consent{display:flex;gap:9px;align-items:start;padding:12px;background:#eff6e8;border-radius:12px;margin:16px 0}
+.welcome-google{width:100%}
+.welcome-google:disabled,.welcome-close:disabled{opacity:.55;cursor:default}

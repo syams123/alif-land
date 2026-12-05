@@ -4,6 +4,7 @@ import './style.css';
 import {startMusic,setScene} from './audio';
 import {MapWorld} from './map';
 import './map.css';
+import {WelcomeAccount} from './welcome-account';
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/'+name;
 const art=asset('splash-clean-v056.webp');
 function App(){
@@ -33,7 +34,7 @@ function App(){
    {screen==='splash'? <section className="loading" aria-label="Memuat petualangan">
     <div className="loading-label">{error?'Aset belum dapat dimuat':'Memuat Petualangan…'}</div>
     {error?<button onClick={replay}>Coba lagi</button>:<div className="track" role="progressbar" aria-label="Pemuatan aset" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="fill" style={{width:progress+'%'}}/><strong>{progress}%</strong></div>}
-   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><button onClick={()=>{setScene("world");startMusic();setScreen('map')}}>▶ Mulai petualangan</button><small>Sprint 06 · Syams Digital</small></section>}
+   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><WelcomeAccount onPlay={()=>{setScene("world");startMusic();setScreen('map')}}/><small>Sprint 06 · Syams Digital</small></section>}
   </div>
  </main>
 }
