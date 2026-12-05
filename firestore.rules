@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /players/{uid} {
+   allow get: if request.auth != null && (request.auth.uid == uid || resource.data.public == true);
+   allow list: if request.auth != null && resource.data.public == true && request.query.limit <= 1000;
+   allow create, update: if request.auth != null && request.auth.uid == uid
+      && request.resource.data.keys().hasOnly(['progress','score','alias','public'])
+      && request.resource.data.alias.matches('Sahabat [A-Z0-9]{6}')
+      && request.resource.data.public is bool
+      && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 295
+      && request.resource.data.progress.keys().hasOnly(['locations','letters','levels','pictures'])
+      && request.resource.data.progress.locations is list && request.resource.data.progress.locations.size() <= 8
+      && request.resource.data.progress.letters is list && request.resource.data.progress.letters.size() <= 29
+      && request.resource.data.progress.levels is list && request.resource.data.progress.levels.size() <= 12
+      && request.resource.data.progress.pictures is list && request.resource.data.progress.pictures.size() <= 97
+      && request.resource.data.score == request.resource.data.progress.locations.size()*10 + request.resource.data.progress.letters.size()*2 + request.resource.data.progress.levels.size()*5 + request.resource.data.progress.pictures.size();
+   allow delete: if request.auth != null && request.auth.uid == uid;
+  }
+ }
+}

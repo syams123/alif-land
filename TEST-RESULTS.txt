@@ -1,3 +1,5 @@
-PASS 1280x720: splash, map, 8 games, stars, mute, offline reload, no overflow or JS errors
-PASS 844x390: splash, map, 8 games, stars, mute, offline reload, no overflow or JS errors
-PASS 390x844: splash, map, 8 games, stars, mute, offline reload, no overflow or JS errors
+Sprint 05.1
+Production TypeScript/Vite build passed.
+97 pictures repaired, 1905 mask components.
+Firebase live configuration and actual iPhone hardware not tested.
+PASS 1280x720: splash, map, 4 playground games + 8 locations, 97 coloring pages, undo/redo, gallery and PNG, stars, mute, offline reload, no overflow or JS errors
