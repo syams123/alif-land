@@ -1,25 +1,15 @@
-# Alif Land · Sprint 01
-React 19 + TypeScript + Vite 7. Versi 0.1.0. Syams Digital.
-
-## Jalankan
-Node.js 22 atau 24. Ekstrak ZIP, buka terminal pada folder alif-land.
-```
-npm ci
-npm run dev
-```
-Buka URL yang ditampilkan terminal. Untuk build produksi:
-```
-npm run build
-npm run preview
-```
-PWA hanya aktif pada build produksi melalui HTTPS atau localhost. Setelah kunjungan pertama selesai dan cache terpasang, splash dan welcome dapat dibuka offline. Instal melalui menu browser Android atau Safari iOS > Bagikan > Tambahkan ke Layar Utama (jika tersedia).
-
-## GitHub Pages
-Buat repository baru alif-land. Unggah isi folder termasuk .github, tanpa node_modules. Di Settings > Pages pilih GitHub Actions. Push ke main atau jalankan workflow Deploy Alif Land. Alternatif: unggah isi dist ke branch hosting terpisah dan aktifkan Pages dari root branch tersebut.
-Base relatif sudah disiapkan untuk repository project page.
-
-## Ruang lingkup
-Splash dengan artwork asli, animasi masuk dan kilau bintang, progress yang menunggu decode gambar dan durasi intro 2,4 detik, sambutan otomatis, replay, tampilan adaptif, ikon, manifest, service worker. Persentase menggambarkan tahapan intro, bukan jumlah byte download. Logo dan maskot masih satu ilustrasi, bukan sprite terpisah. Belum ada mini-game, APK, IPA, suara, maupun peta dunia.
-
-## Smoke test
+# Alif Land · Sprint 02 v0.2.0
+React + TypeScript + Vite PWA. Syams Digital.
+## Fitur
+Splash Sprint 01, peta 3D bergambar, 8 mini-game pengenalan, mewarnai bintang, koleksi 8 bintang yang tersimpan lokal, bantuan Mubarak, efek suara sintetis, animasi, dan mode offline setelah cache selesai. Tidak ada iklan, login, atau pengiriman data. Mini-game adalah prototipe satu pertanyaan per lokasi, bukan kurikulum lengkap.
+## Update GitHub Pages tanpa Node.js di laptop
+1. Ekstrak ZIP. Buka folder alif-land.
+2. Buka https://github.com/syams123/alif-land/upload/main.
+3. Unggah folder src dan public serta package.json, package-lock.json, README.md, TEST-RESULTS.txt (jangan unggah folder alif-land sebagai pembungkus).
+4. Commit changes. Pertahankan workflow GitHub Pages yang sudah aktif; jangan membuat workflow kedua.
+5. Buka tab Actions; tunggu build/deploy hijau. Buka https://syams123.github.io/alif-land/ dan refresh setelah deployment.
+## Pengembangan lokal
+Node.js 22 atau 24: npm ci, npm run dev. Build: npm run build; npm run preview.
+PWA aktif pada build produksi melalui HTTPS atau localhost. Instal melalui menu browser Android atau Safari iOS > Bagikan > Tambahkan ke Layar Utama (jika tersedia). Ini bukan APK atau IPA native.
+## Pengujian
 Setelah build: pip install playwright; playwright install chromium; python tests/smoke.py.

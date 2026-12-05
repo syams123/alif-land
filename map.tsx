@@ -1,0 +1,31 @@
+import {useState,useRef} from 'react';
+const locations=[
+ ['Istana Hijaiyah','🕌','Kenali huruf hijaiyah','ا','Pilih huruf Alif',['ب','ا','ت'],1],
+ ['Rumah Pelangi','🌈','Bermain warna','🎨','Pilih warna merah',['🔵','🟢','🔴'],2],
+ ['Sekolah Alif','🏫','Belajar bersama','📚','Apa yang dipakai untuk membaca?',['📖','⚽','🍎'],0],
+ ['Taman Balon','🎈','Tebak balon','🎈🎈🎈','Ada berapa balon?',['2','3','4'],1],
+ ['Pulau Puzzle','🧩','Cocokkan bentuk','🔷','Temukan bentuk yang sama',['🔴','🔷','⭐'],1],
+ ['Kebun Angka','🌳','Berhitung buah','🍎🍎','Ada berapa apel?',['1','2','3'],1],
+ ['Rumah Mubarak','🐑','Kenali hewan','🐑','Siapa sahabat kita?',['🐱','🐑','🐰'],1],
+ ['Kampung Saleh','🏡','Belajar kebaikan','🤝','Apa yang baik dilakukan?',['Berbagi','Mengejek','Merebut'],0],
+] as const;
+const storage='alif-land-progress-v2';
+function read(){try{const v=JSON.parse(localStorage.getItem(storage)||'[]');return Array.isArray(v)?v.filter((n:unknown)=>Number.isInteger(n)&&Number(n)>=0&&Number(n)<8):[]}catch{return []}}
+export function MapWorld({onHome}:{onHome:()=>void}){
+ const [stars,setStars]=useState<number[]>(()=>[...new Set<number>(read())]),[selected,setSelected]=useState<number|null>(null),[feedback,setFeedback]=useState(''),[sound,setSound]=useState(true),[hint,setHint]=useState(false),[color,setColor]=useState('#ff7194');
+ const audio=useRef<AudioContext|null>(null);
+ function play(win=false){if(!sound)return;try{const ctx=audio.current??(audio.current=new AudioContext());void ctx.resume();(win?[523,659,784]:[440]).forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.10,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2)})}catch{}}
+ function open(i:number){play();setFeedback('');setSelected(i)}
+ function answer(i:number){if(selected===null)return;if(i!==locations[selected][6]){setFeedback('Coba lagi, kamu pasti bisa!');play();return}setFeedback('Masya Allah! Hebat sekali! ⭐');play(true);if(!stars.includes(selected)){const next=[...stars,selected];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}}
+ const item=selected===null?null:locations[selected];
+ return <main className="map-shell">
+ <header className="map-header"><button className="round" onClick={onHome} aria-label="Kembali ke pembuka">⌂</button><div className="map-brand"><strong>Alif Land</strong><small>Dunia petualangan · v0.2.0</small></div><div className="star-count" aria-label={stars.length+' dari 8 bintang'}>⭐ {stars.length}/8</div><button className="round" aria-label={sound?'Matikan audio':'Nyalakan audio'} aria-pressed={!sound} onClick={()=>setSound(!sound)}>{sound?'🔊':'🔇'}</button></header>
+ <div className="map-intro"><h1>Jelajahi Alif Land!</h1><p>Pilih tempat ajaib dan kumpulkan bintang.</p></div>
+ <section className="map-board" style={{backgroundImage:`url(${import.meta.env.BASE_URL}assets/world.webp)`}} aria-label="Peta dunia interaktif">
+ <div className="cloud cloud-one">☁</div><div className="cloud cloud-two">☁</div><div className="map-glint">✦</div>
+ {locations.map((l,i)=><button className={'location loc-'+i} key={l[0]} onClick={()=>open(i)}><img className="location-art" src={import.meta.env.BASE_URL+"assets/location-"+i+".webp"} alt="" /><span className="location-icon" aria-hidden="true">{l[1]}</span><span className="location-name">{l[0]}</span><small>{stars.includes(i)?'⭐ Selesai':l[2]}</small></button>)}
+ </section>
+ <footer className="map-footer"><button className="mascot" onClick={()=>{play();setHint(!hint)}} aria-expanded={hint}><span>🐑</span><div><strong>Mubarak</strong><small>{hint?'Pilih lokasi, jawab dengan tenang, raih bintang!':'Ayo berpetualang, Sahabat!'}</small></div></button><span>Syams Digital · Tanpa iklan</span></footer>
+ {item&&<div className="game-overlay" onClick={()=>setSelected(null)}><section className="game-card" role="dialog" aria-modal="true" aria-label={item[0]} onClick={e=>e.stopPropagation()}><button className="close-game" onClick={()=>setSelected(null)} aria-label="Tutup permainan">×</button><div className="game-icon">{item[1]}</div><h2>{item[0]}</h2><p>{item[2]}</p>{selected===1&&<div className="coloring"><svg viewBox="0 0 120 100" aria-label="Bintang untuk diwarnai"><path d="M60 5 74 35 108 40 84 64 90 96 60 80 30 96 36 64 12 40 46 35Z" fill={color} stroke="#684b83" strokeWidth="4"/></svg><div>{['#ff7194','#ffcf45','#63c3ff','#6bdc93','#ba8cff'].map(c=><button key={c} style={{background:c}} aria-label={'Warna '+c} aria-pressed={color===c} onClick={()=>{setColor(c);play()}}/>)}</div></div>}<div className="question-art">{item[3]}</div><h3>{item[4]}</h3><div className="answers">{item[5].map((a,i)=><button key={a} onClick={()=>answer(i)}>{a}</button>)}</div><p className="feedback" aria-live="polite">{feedback}</p><button onClick={()=>setSelected(null)}>↩ Kembali ke peta</button></section></div>}
+ </main>
+}
