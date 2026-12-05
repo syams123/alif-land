@@ -1,4 +1,5 @@
 import {useState,useRef} from 'react';
+import {Hijaiyah} from './hijaiyah';
 const locations=[
  ['Istana Hijaiyah','🕌','Kenali huruf hijaiyah','ا','Pilih huruf Alif',['ب','ا','ت'],1],
  ['Rumah Pelangi','🌈','Bermain warna','🎨','Pilih warna merah',['🔵','🟢','🔴'],2],
@@ -17,9 +18,11 @@ export function MapWorld({onHome}:{onHome:()=>void}){
  function play(win=false){if(!sound)return;try{const ctx=audio.current??(audio.current=new AudioContext());void ctx.resume();(win?[523,659,784]:[440]).forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.10,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2)})}catch{}}
  function open(i:number){play();setFeedback('');setSelected(i)}
  function answer(i:number){if(selected===null)return;if(i!==locations[selected][6]){setFeedback('Coba lagi, kamu pasti bisa!');play();return}setFeedback('Masya Allah! Hebat sekali! ⭐');play(true);if(!stars.includes(selected)){const next=[...stars,selected];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}}
+ function hijWin(){if(!stars.includes(0)){const next=[...stars,0];setStars(next);try{localStorage.setItem(storage,JSON.stringify(next))}catch{}}play(true)}
+ if(selected===0)return <main className="map-shell"><Hijaiyah onBack={()=>setSelected(null)} onWin={hijWin} sound={sound}/></main>;
  const item=selected===null?null:locations[selected];
  return <main className="map-shell">
- <header className="map-header"><button className="round" onClick={onHome} aria-label="Kembali ke pembuka">⌂</button><div className="map-brand"><strong>Alif Land</strong><small>Dunia petualangan · v0.2.0</small></div><div className="star-count" aria-label={stars.length+' dari 8 bintang'}>⭐ {stars.length}/8</div><button className="round" aria-label={sound?'Matikan audio':'Nyalakan audio'} aria-pressed={!sound} onClick={()=>setSound(!sound)}>{sound?'🔊':'🔇'}</button></header>
+ <header className="map-header"><button className="round" onClick={onHome} aria-label="Kembali ke pembuka">⌂</button><div className="map-brand"><strong>Alif Land</strong><small>Dunia petualangan · v0.3.0</small></div><div className="star-count" aria-label={stars.length+' dari 8 bintang'}>⭐ {stars.length}/8</div><button className="round" aria-label={sound?'Matikan audio':'Nyalakan audio'} aria-pressed={!sound} onClick={()=>setSound(!sound)}>{sound?'🔊':'🔇'}</button></header>
  <div className="map-intro"><h1>Jelajahi Alif Land!</h1><p>Pilih tempat ajaib dan kumpulkan bintang.</p></div>
  <section className="map-board" style={{backgroundImage:`url(${import.meta.env.BASE_URL}assets/world.webp)`}} aria-label="Peta dunia interaktif">
  <div className="cloud cloud-one">☁</div><div className="cloud cloud-two">☁</div><div className="map-glint">✦</div>
