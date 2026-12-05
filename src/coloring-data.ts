@@ -1,6 +1,6 @@
 import natural from './natural-art.json';
 export type Shape={tag:'path'|'rect'|'circle'|'ellipse'|'polygon'|'text';attrs:Record<string,string|number>;label?:string};
-export type Picture={name:string;shapes:Shape[];image?:string};
+export type Picture={name:string;shapes:Shape[];image?:string;migration?:number[]};
 const r=(x:number,y:number,w:number,h:number,rx=8):Shape=>({tag:'rect',attrs:{x,y,width:w,height:h,rx}});
 const c=(cx:number,cy:number,r:number):Shape=>({tag:'circle',attrs:{cx,cy,r}});
 const e=(cx:number,cy:number,rx:number,ry:number):Shape=>({tag:'ellipse',attrs:{cx,cy,rx,ry}});
@@ -96,5 +96,5 @@ pic('Pedesaan pegunungan',...scene(...house(150,140),...tree(75,170),...tree(420
 ];
 
 export const legacyCategories=structuredClone(categories);
-const art = natural as Record<string,{image:string;shapes:Shape[]}>;
+const art = natural as Record<string,{image:string;shapes:Shape[];migration?:number[]}>;
 for (const [key,entry] of Object.entries(art)){const [c,i]=key.split('-').map(Number);Object.assign(categories[c].pictures[i],entry)}

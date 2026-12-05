@@ -1,0 +1,6 @@
+export const keys=['alif-land-progress-v2','alif-hijaiyah-v1','alif-playground-v1'] as const;
+function read(k:string){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
+export function snapshot(){const clean=(k:string,f:(x:unknown)=>boolean)=>{const a=read(k);return Array.isArray(a)?[...new Set(a.filter(f))]:[]};const locations=clean(keys[0],x=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<8),letters=clean(keys[1],x=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<29),levels=clean(keys[2],x=>typeof x==='string'&&/^[2-5]-[0-2]$/.test(x));const art=read(localStorage.getItem('alif-rainbow-real-v3')?'alif-rainbow-real-v3':'alif-rainbow-real-v2');const pictures=[...new Set([...Object.keys(art||{}),...clean('alif-cloud-pictures',x=>typeof x==='string'&&/^\d-\d+$/.test(x))])].slice(0,97);return {locations,letters,levels,pictures}}
+export type Progress=ReturnType<typeof snapshot>;
+export function score(p:Progress){return p.locations.length*10+p.letters.length*2+p.levels.length*5+p.pictures.length}
+export function merge(a:Progress,b:Progress):Progress{return {locations:[...new Set([...a.locations,...b.locations])],letters:[...new Set([...a.letters,...b.letters])],levels:[...new Set([...a.levels,...b.levels])],pictures:[...new Set([...a.pictures,...b.pictures])]}}

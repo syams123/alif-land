@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import {startMusic} from './audio';
 import {MapWorld} from './map';
 import './map.css';
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/'+name;
@@ -10,7 +11,7 @@ function App(){
  useEffect(()=>{
   let active=true, frame=0, loaded=false, failed=false;
   const started=performance.now();
-  const img=new Image();img.src=art;
+  const img=new Image();img.src=matchMedia("(orientation: portrait)").matches?asset("splash-portrait.webp"):art;
   img.decode().then(()=>{loaded=true}).catch(()=>{failed=true;if(active)setError(true)});
   const tick=(now:number)=>{
    if(!active||failed)return;
@@ -27,12 +28,12 @@ function App(){
  if(screen==='map')return <MapWorld onHome={replay}/>;
  return <main className="world" aria-label="Alif Land">
   <div className="stage">
-   <img className="art" src={art} alt="Logo Alif Land bersama Mubarak dan dua sahabat di taman dengan masjid dan pelangi" />
+   <picture><source media="(orientation: portrait)" srcSet={asset("splash-portrait.webp")}/><img className="art" src={art} alt="Logo Alif Land bersama Mubarak dan dua sahabat di taman dengan masjid dan pelangi" /></picture>
    <div className="sparkles" aria-hidden="true">{Array.from({length:8},(_,i)=><span key={i} style={{left:[36,43,57,65,29,73,48,61][i]+'%',top:[14,8,16,28,35,20,4,10][i]+'%',animationDelay:i*.34+'s'}}>✦</span>)}</div>
    {screen==='splash'? <section className="loading" aria-label="Memuat petualangan">
     <div className="loading-label">{error?'Aset belum dapat dimuat':'Memuat Petualangan…'}</div>
     {error?<button onClick={replay}>Coba lagi</button>:<div className="track" role="progressbar" aria-label="Pemuatan aset" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="fill" style={{width:progress+'%'}}/><strong>{progress}%</strong></div>}
-   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><button onClick={()=>setScreen('map')}>▶ Mulai petualangan</button><small>Sprint 04.1 · Syams Digital</small></section>}
+   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><button onClick={()=>{startMusic();setScreen('map')}}>▶ Mulai petualangan</button><small>Sprint 05.1 · Syams Digital</small></section>}
   </div>
  </main>
 }
