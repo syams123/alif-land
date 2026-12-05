@@ -1,0 +1,1 @@
+CSS-only browser fixture using original splash assets: Chromium 1849x794, 1920x1080, 1024x768, 844x390, 390x844: image box covers viewport and loading panel remains inside viewport. Full React production build and physical devices not tested. Landscape cover may crop artwork edges. No changes to game modules or audio.

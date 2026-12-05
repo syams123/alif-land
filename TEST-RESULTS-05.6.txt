@@ -1,0 +1,4 @@
+Sprint 05.6: original landscape artwork contained baked 75% progress UI. Restored artwork by patching only grass region, new versioned asset; portrait unchanged. React loading logic unchanged.
+Lockfile: corrected two Firebase type entries to exact 0.5.4 required by compat packages, removed stale 0.5.3 integrity values; registry metadata could not be fetched. Regenerate with npm install --package-lock-only online and commit verified lockfile.
+npm ci --offline: blocked by uncached yargs-parser tarball (no network). npm run build: blocked by missing vite/client. No claim of successful build.
+Chromium CSS fixture: see response for results; not full React app test. No repository writes.

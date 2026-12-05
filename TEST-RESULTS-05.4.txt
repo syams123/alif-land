@@ -1,0 +1,4 @@
+Sprint 05.4
+Apple and mango root gaps manually closed; connected-component tests confirm trunk and exterior are distinct. Existing region indices retained; new trunk region appended. Other 95 images unchanged.
+Map and main TSX syntax transpilation passed. Audio settings moved into compact header gear popover; all three volume controls and music toggle retained.
+Production build blocked: npm offline cache missing yargs-parser. Browser/device regression not run. No deployment performed.
