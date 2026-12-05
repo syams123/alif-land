@@ -32,7 +32,7 @@ function App(){
    {screen==='splash'? <section className="loading" aria-label="Memuat petualangan">
     <div className="loading-label">{error?'Aset belum dapat dimuat':'Memuat Petualangan…'}</div>
     {error?<button onClick={replay}>Coba lagi</button>:<div className="track" role="progressbar" aria-label="Pemuatan aset" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><div className="fill" style={{width:progress+'%'}}/><strong>{progress}%</strong></div>}
-   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><button onClick={()=>setScreen('map')}>▶ Mulai petualangan</button><small>Sprint 04 · Syams Digital</small></section>}
+   </section>:<section className="welcome" aria-label="Halaman utama"><span className="hello">Assalamu’alaikum, Sahabat!</span><h1>Selamat datang di Alif Land!</h1><p>Petualangan bersama Mubarak segera dimulai.</p><button onClick={()=>setScreen('map')}>▶ Mulai petualangan</button><small>Sprint 04.1 · Syams Digital</small></section>}
   </div>
  </main>
 }

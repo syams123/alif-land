@@ -1,5 +1,6 @@
+import natural from './natural-art.json';
 export type Shape={tag:'path'|'rect'|'circle'|'ellipse'|'polygon'|'text';attrs:Record<string,string|number>;label?:string};
-export type Picture={name:string;shapes:Shape[]};
+export type Picture={name:string;shapes:Shape[];image?:string};
 const r=(x:number,y:number,w:number,h:number,rx=8):Shape=>({tag:'rect',attrs:{x,y,width:w,height:h,rx}});
 const c=(cx:number,cy:number,r:number):Shape=>({tag:'circle',attrs:{cx,cy,r}});
 const e=(cx:number,cy:number,rx:number,ry:number):Shape=>({tag:'ellipse',attrs:{cx,cy,rx,ry}});
@@ -93,3 +94,7 @@ pic('Pedesaan pegunungan',...scene(...house(150,140),...tree(75,170),...tree(420
 ]},
 {name:'Huruf Hijaiyah',icon:'🔤',pictures:Array.from('ابتثجحخدذرزسشصضطظعغفقكلمنهوءي',(l,i)=>pic(['Alif','Ba','Ta','Tsa','Jim','Ha','Kha','Dal','Dzal','Ra','Zai','Sin','Syin','Shad','Dhad','Tha','Zha','Ain','Ghain','Fa','Qaf','Kaf','Lam','Mim','Nun','Ha','Waw','Hamzah','Ya'][i],{tag:'text',attrs:{x:250,y:260,fontSize:250,fontFamily:'Arial, sans-serif',textAnchor:'middle'},label:l}))}
 ];
+
+export const legacyCategories=structuredClone(categories);
+const art = natural as Record<string,{image:string;shapes:Shape[]}>;
+for (const [key,entry] of Object.entries(art)){const [c,i]=key.split('-').map(Number);Object.assign(categories[c].pictures[i],entry)}
