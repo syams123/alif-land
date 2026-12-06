@@ -9,7 +9,7 @@ const Coloring=lazy(()=>import('./coloring').then(m=>({default:m.Coloring})));
 const locations=[
  ['Istana Hijaiyah','🕌','Kenali huruf hijaiyah','ا','Pilih huruf Alif',['ب','ا','ت'],1],
  ['Rumah Pelangi','🌈','Bermain warna','🎨','Pilih warna merah',['🔵','🟢','🔴'],2],
- ['Akademi Kartu Mubarak','🏫','Cari kartu kembar','📚','Apa yang dipakai untuk membaca?',['📖','⚽','🍎'],0],
+ ['Akademi Kartu','🏫','Cari kartu kembar','📚','Apa yang dipakai untuk membaca?',['📖','⚽','🍎'],0],
  ['Taman Balon','🎈','Tebak balon','🎈🎈🎈','Ada berapa balon?',['2','3','4'],1],
  ['Pulau Puzzle','🧩','Cocokkan bentuk','🔷','Temukan bentuk yang sama',['🔴','🔷','⭐'],1],
  ['Kebun Angka','🌳','Berhitung buah','🍎🍎','Ada berapa apel?',['1','2','3'],1],
