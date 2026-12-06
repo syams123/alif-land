@@ -1,0 +1,22 @@
+.hij-card.explorer-passport{display:block;width:min(100%,820px);box-sizing:border-box;margin:12px auto;padding:clamp(14px,3vw,30px);text-align:left;background:#fffaf0;border:4px solid white;border-radius:30px;color:#193c4c;box-shadow:0 12px 0 #dacbaa,0 20px 48px #1b57652b}
+.explorer-passport>button{margin:0 0 14px}
+.passport-cover{padding:clamp(18px,4vw,34px);border-radius:24px;background:linear-gradient(95deg,#103e51f5,#104453cb 60%,#10445399),url('../public/assets/world.webp') center/cover;color:white}
+.passport-id{display:flex;gap:16px;align-items:center}
+.passport-id h1{font-size:clamp(23px,5vw,42px);margin:.12em 0;color:#fff7ca;line-height:1.1}
+.passport-id small{letter-spacing:.09em;text-transform:uppercase;font-weight:bold}
+.passport-id .portrait{position:relative;flex:none;width:clamp(64px,13vw,98px);height:clamp(64px,13vw,98px);border-radius:50%;background:#ffdfa5;border:4px solid white;padding:0;display:grid;place-items:center;font-size:38px}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.portrait b{position:absolute;right:-5px;bottom:-2px;font-size:16px;background:white;padding:3px;border-radius:12px}
+.passport-meter{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin-top:20px}
+.passport-meter progress,.passport-meter small{grid-column:1/-1;width:100%;accent-color:#ffcf4d}
+.portrait-note{font-size:.84rem;margin:10px 0;color:#485968}
+.portrait-note button{padding:4px 10px}
+.explorer-passport h2{font-size:1.25rem;color:#234958;margin:22px 0 10px}
+.journey-grid,.stamp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.journey-tile,.stamp-grid>div{display:grid;gap:4px;border-radius:17px;padding:14px;min-width:0}
+.journey-tile{box-shadow:inset 0 -4px #0000000d}.journey-tile span,.stamp-grid span{font-size:1.7rem}
+.journey-tile b{font-size:1.35rem}.journey-tile small{font-size:.85rem;font-weight:normal}
+.tile-0{background:#ffdf8a}.tile-1{background:#aee6e1}.tile-2{background:#dcd0fa}.tile-3{background:#ffc9b5}
+.stamp-grid>div{text-align:center;border:2px dashed #cfc4a9;background:#fffcf6}.stamp-grid .collected{border:2px solid #df9d24;background:#ffebaa}
+.passport-account{margin-top:22px;padding:4px 18px 18px;border-radius:20px;background:#f2f6ed}.passport-account label,.passport-account>small{display:block}.passport-account button{margin:8px 6px 6px 0}
+@media(max-width:600px){.journey-grid,.stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.passport-id{gap:10px}.stamp-grid strong{font-size:.95rem}}
