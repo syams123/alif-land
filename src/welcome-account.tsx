@@ -24,7 +24,7 @@ export function WelcomeAccount({onPlay}:{onPlay:()=>void}){
   <div className="welcome-actions">{signedIn?<button onClick={onPlay}>▶ Lanjut bermain</button>:<>
    <button onClick={()=>open('login')}>Masuk</button>
    <button className="welcome-alt" onClick={()=>open('register')}>Daftar</button>
-   <button className="welcome-guest" onClick={onPlay}>▶ Mulai petualangan sebagai tamu</button>
+   <button className="welcome-guest" onClick={onPlay}>Mulai petualangan sebagai tamu</button>
   </>}</div>
   <dialog className="welcome-dialog" ref={dialog} aria-labelledby="welcome-auth-title" onClose={()=>setMode(null)}>
    <button className="welcome-close" disabled={busy} aria-label="Tutup" onClick={()=>setMode(null)}>×</button>
