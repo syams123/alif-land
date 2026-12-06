@@ -1,18 +1,46 @@
 import {useState,useEffect,useRef} from 'react';
 import './playground.css';
 const shuffle=<T,>(a:T[])=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const animals=['🐱','🐶','🐑','🦋','🐢','🐘','🐰','🐠'];
+const cardPlaces = [
+ ['Istana Hijaiyah',0], ['Rumah Pelangi',1], ['Taman Balon',3],
+ ['Pulau Puzzle',4], ['Kebun Angka',5], ['Rumah Mubarak',6],
+] as const;
 const colors=['#f25b72','#3fa5ee','#f5bf31','#63c76e','#a77aef','#f59049'];
-const names=['Sekolah Alif','Taman Balon','Pulau Puzzle','Kebun Angka'];
+const names=['Akademi Kartu Mubarak','Taman Balon','Pulau Puzzle','Kebun Angka'];
 const icons=['🏫','🎈','🧩','🌳'];
 const rand=(n:number)=>Math.floor(Math.random()*n);
 type Props={location:number;onBack:()=>void;onWin:()=>void;play:(win?:boolean)=>void};
 function Memory({level,finish,play}:{level:number;finish:()=>void;play:Props['play']}){
- const n=[3,4,6][level], [cards]=useState(()=>shuffle([...animals.slice(0,n),...animals.slice(0,n)])),[opened,setOpened]=useState<number[]>([]),[matched,setMatched]=useState<number[]>([]),[moves,setMoves]=useState(0);
+ const n=[3,4,6][level], [cards]=useState(()=>shuffle([...cardPlaces.slice(0,n),...cardPlaces.slice(0,n)])),[opened,setOpened]=useState<number[]>([]),[matched,setMatched]=useState<number[]>([]),[moves,setMoves]=useState(0);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[]);
  function flip(i:number){if(opened.length===2||opened.includes(i)||matched.includes(i))return;play();if(!opened.length){setOpened([i]);return}const a=opened[0];setOpened([a,i]);setMoves(m=>m+1);if(cards[a]===cards[i]){const next=[...matched,a,i];setMatched(next);setOpened([]);if(next.length===cards.length)finish();else play(true)}else timer.current=setTimeout(()=>setOpened([]),750)}
- return <><p>Temukan pasangan gambar yang sama! Tidak perlu terburu-buru.</p><div className="pg-progress">Pasangan {matched.length/2}/{n} · Percobaan {moves}</div><div className="memory-grid">{cards.map((a,i)=><button key={i} className={matched.includes(i)?'matched':opened.includes(i)?'flipped':''} disabled={matched.includes(i)||opened.length===2} aria-label={opened.includes(i)||matched.includes(i)?a:'Kartu '+(i+1)} onClick={()=>flip(i)}>{opened.includes(i)||matched.includes(i)?a:'❔'}</button>)}</div></>
+ const pairs=matched.length/2;
+ const feedback=opened.length===2?'Belum kembar. Ingat gambarnya, ya!':opened.length?'Sekarang cari kembarannya.':pairs?'Ketemu! Cari pasangan berikutnya.':'Buka dua kartu bergambar.';
+ return <div className="pair-game">
+  <div className="pair-score"><strong>{pairs} dari {n} pasangan</strong><span>{moves} percobaan</span></div>
+  <progress aria-label="Pasangan ditemukan" value={pairs} max={n}/>
+  <p role="status">{feedback}</p>
+  <div className="pair-board" data-size={cards.length}>
+   {cards.map(([name,asset],i)=>{
+    const found=matched.includes(i);
+    const revealed=found||opened.includes(i);
+    return <button
+     key={i}
+     className="pair-card"
+     data-revealed={revealed}
+     data-found={found}
+     aria-label={revealed?'Kartu '+(i+1)+': '+name+(found?', sudah cocok':''):'Kartu '+(i+1)+', tertutup'}
+     aria-disabled={revealed||opened.length===2}
+     onClick={()=>flip(i)}>
+     <span className="pair-flip" aria-hidden="true">
+      <span className="pair-back"><b>ا</b></span>
+      <span className="pair-face"><img src={import.meta.env.BASE_URL+'assets/location-'+asset+'.webp'} alt="" /><span>{name}{found&&' ✓'}</span></span>
+     </span>
+    </button>
+   })}
+  </div>
+ </div>
 }
 function Balloons({level,finish,play}:{level:number;finish:()=>void;play:Props['play']}){
  const goal=[5,8,10][level], [hit,setHit]=useState(0),[target,setTarget]=useState(()=>rand(colors.length)),[board,setBoard]=useState(()=>shuffle([0,1,2,3,4,5,rand(6),rand(6),rand(6)])),[msg,setMsg]=useState('');
@@ -41,7 +69,7 @@ export function Playground({location,onBack,onWin,play}:Props){
  function finish(){setDone(true);const id=location+'-'+level;const next=[...new Set([...medals,id])];setMedals(next);try{localStorage.setItem(key,JSON.stringify(next))}catch{}onWin()}
  function start(i:number){setLevel(i);setRun(v=>v+1);setDone(false)}
  const Game=[Memory,Balloons,Puzzle,Numbers][location-2];
- return <section className="pg-shell"><header className="pg-head"><button onClick={()=>level===null?onBack():(setLevel(null),setDone(false))}>↩ {level===null?'Peta':'Level'}</button><div><h1>{icons[location-2]} {names[location-2]}</h1><small>Magic Playground · Mubarak</small></div><strong>🏅 {medals.filter(s=>s.startsWith(location+'-')).length}/3</strong></header>
- {level===null?<div className="pg-menu"><img src={import.meta.env.BASE_URL+'assets/location-'+location+'.webp'} alt="" /><h2>Pilih tantanganmu!</h2><p>{['Cari kartu kembar','Letuskan balon warna','Susun keping gambar','Hitung buah dan angka'][location-2]}</p><div className="pg-levels">{['Mudah','Sedang','Menantang'].map((v,i)=><button key={i} onClick={()=>start(i)}>{['🌱','🌟','🏆'][i]} {v} {medals.includes(location+'-'+i)?'✓':''}</button>)}</div></div>:done?<div className="pg-card pg-win"><div>🏆</div><h2>Masya Allah, hebat!</h2><p>Medali level berhasil dikumpulkan. Yuk, bermain lagi!</p><button onClick={()=>start(level)}>Main lagi</button><button onClick={()=>setLevel(null)}>Pilih level</button><button onClick={onBack}>Kembali ke peta</button></div>:<div className="pg-card"><Game key={run} level={level} finish={finish} play={play}/></div>}
+ return <section className={location===2?"pg-shell card-academy":"pg-shell"}><header className="pg-head"><button onClick={()=>level===null?onBack():(setLevel(null),setDone(false))}>↩ {level===null?'Peta':'Level'}</button><div><h1>{icons[location-2]} {names[location-2]}</h1><small>{location===2?"Permainan ingatan":"Magic Playground · Mubarak"}</small></div><strong>🏅 {medals.filter(s=>s.startsWith(location+'-')).length}/3</strong></header>
+ {level===null?<div className="pg-menu"><img src={import.meta.env.BASE_URL+'assets/location-'+location+'.webp'} alt="" /><h2>Pilih tantanganmu!</h2><p>{['Temukan pasangan gambar dari seluruh Alif Land.','Letuskan balon warna','Susun keping gambar','Hitung buah dan angka'][location-2]}</p><div className="pg-levels">{['Mudah','Sedang','Menantang'].map((v,i)=><button key={i} onClick={()=>start(i)}>{['🌱','🌟','🏆'][i]} {v}{location===2&&<small>{[3,4,6][i]} pasangan</small>} {medals.includes(location+'-'+i)?'✓':''}</button>)}</div></div>:done?<div className="pg-card pg-win"><div>🏆</div><h2>Masya Allah, hebat!</h2><p>Medali level berhasil dikumpulkan. Yuk, bermain lagi!</p><button onClick={()=>start(level)}>Main lagi</button><button onClick={()=>setLevel(null)}>Pilih level</button><button onClick={onBack}>Kembali ke peta</button></div>:<div className="pg-card"><Game key={run} level={level} finish={finish} play={play}/></div>}
  </section>
 }

@@ -1,3 +1,30 @@
 .pg-shell{max-width:920px;margin:auto;min-height:100dvh;color:#314761;padding:8px}.pg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:22px;padding:10px;text-align:center}.pg-head h1{font-size:clamp(18px,4vw,34px);margin:0}.pg-head button{padding:8px 12px}.pg-head strong{white-space:nowrap}.pg-menu,.pg-card{background:linear-gradient(160deg,#fffdf0,#e5f7ff);border:4px solid white;border-radius:28px;padding:18px;margin:16px auto;text-align:center;box-shadow:0 6px #9ecaca;max-width:720px}.pg-menu img{width:min(260px,100%);height:140px;object-fit:cover;border-radius:20px}.pg-menu h2,.pg-card p{margin:8px 0}.pg-levels,.pg-options{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.pg-progress{background:#ecf5ff;border:2px solid #c4dcf4;border-radius:16px;padding:10px;margin:10px auto;font-weight:800}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:auto}.memory-grid button{aspect-ratio:1;min-width:0;padding:5px;font-size:clamp(23px,6vw,50px);border-radius:18px;background:linear-gradient(#bde8ff,#79bce6);box-shadow:0 4px #5a90c5}.memory-grid .flipped{background:#fff}.memory-grid .matched{background:#d1f6bc;opacity:1;box-shadow:none}.balloon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:360px;margin:10px auto 24px}.balloon-grid .balloon{position:relative;justify-self:center;width: min(100%,82px);height:94px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffff88,var(--balloon) 55%);box-shadow:0 5px #59718b44;border:3px solid white;animation:float 2s ease-in-out infinite alternate;padding:0;color:white;font-size:22px}.balloon:after{content:'';position:absolute;bottom:-12px;left:calc(50% - 1px);width:2px;height:14px;background:#7d8490}.balloon:nth-child(2n){animation-delay:-1s}.color-dot{display:inline-block;width:22px;height:22px;border:2px solid white;border-radius:50%;vertical-align:middle}.puzzle-grid{display:grid;gap:3px;max-width:390px;aspect-ratio:1;margin:12px auto;overflow:hidden;border:3px solid #fff;border-radius:14px}.puzzle-grid button{min-width:0;min-height:0;padding:0;border:1px solid white;border-radius:3px;box-shadow:none;position:relative;aspect-ratio:1;background-repeat:no-repeat}.puzzle-grid button.chosen{outline:4px solid #ffcc38;outline-offset:-5px}.puzzle-grid button span{position:absolute;bottom:2px;right:2px;background:#fff;color:#29465e;border-radius:5px;padding:2px 5px;font-size:12px}.puzzle-preview{display:block;max-width:160px;max-height:105px;margin:8px auto;border-radius:10px}.number-art{font-size:clamp(25px,5vw,48px);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}.number-art span{overflow-wrap:anywhere}.pg-options button{font-size:26px;min-width:68px}.pg-win>div{font-size:90px}.pg-win button{margin:5px}.pg-card button:disabled{opacity:.75}.pg-card [role=status]{min-height:24px;color:#247b43;font-weight:800}@media(max-width:500px){.pg-shell{padding:0}.pg-head{padding:6px}.pg-head strong{font-size:12px}.pg-head small{font-size:10px}.pg-card,.pg-menu{padding:10px}.balloon-grid{gap:14px}.balloon-grid .balloon{height:78px;width:65px}}
 /* Keep tap targets stationary for young children; only decorative sparkle moves. */
 .balloon-grid .balloon{animation:none}.balloon-grid .balloon span{display:inline-block;animation:float 2s ease-in-out infinite alternate}.balloon-grid .balloon:nth-child(2n) span{animation-delay:-1s}
+
+.card-academy .pg-head h1{font-size:clamp(16px,4vw,32px);line-height:1.15}
+.card-academy .pg-head>strong{white-space:nowrap}
+.card-academy .pg-menu{max-width:680px;padding:0 0 22px;overflow:hidden;background:#fffaf0;border-radius:24px}
+.card-academy .pg-menu img{display:block;width:100%;max-width:none;height:clamp(140px,30vw,230px);object-fit:cover;border-radius:0}
+.card-academy .pg-levels button{background:#215b59;color:white;box-shadow:0 3px 0 #123c3c;border:1px solid #1b4c49;border-radius:14px}
+.card-academy .pg-levels small{display:block;font-size:.75rem;margin-top:3px;color:#ffdf94}
+.pair-game{max-width:620px;margin:auto;color:#f9f3dd;background:#183d46;border:1px solid #264d56;border-radius:24px;padding:clamp(10px,3vw,24px)}
+.pair-score{display:flex;justify-content:space-between;gap:8px;text-align:left;font-size:.9rem}
+.pair-game progress{display:block;width:100%;height:12px;margin:7px 0;accent-color:#ffc86c}
+.pair-game p{margin:10px 0 14px;min-height:1.5em}
+.pair-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.7vw,14px)}
+.pair-board[data-size="8"],.pair-board[data-size="12"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pair-board .pair-card{position:relative;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none;perspective:650px;transform:none}
+.pair-card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pair-flip,.pair-back,.pair-face{position:absolute;inset:0;border-radius:inherit}
+.pair-flip{transform-style:preserve-3d;transition:transform .26s ease}
+.pair-card[data-revealed=true] .pair-flip{transform:rotateY(180deg)}
+.pair-back,.pair-face{backface-visibility:hidden;overflow:hidden}
+.pair-back{display:grid;place-items:center;border:2px solid #e4bd77;background:repeating-linear-gradient(45deg,#1d5260 0 8px,#224e5a 8px 16px);box-shadow:inset 0 0 0 4px #153a49}
+.pair-back b{display:grid;place-items:center;width:56%;aspect-ratio:1;border:1px solid #e4bd77;border-radius:50%;background:#153a49;color:#ffdb8e;font:700 clamp(20px,6vw,44px)/1 serif}
+.pair-face{display:grid;grid-template-rows:minmax(0,1fr) auto;transform:rotateY(180deg);border:2px solid #e4bd77;background:#fff8e3;color:#173f44}
+.pair-face img{width:100%;height:100%;object-fit:cover}
+.pair-face span{padding:3px 1px;font-size:clamp(8px,2vw,13px);line-height:1.05}
+.pair-card[data-found=true] .pair-face{border-color:#a8e8b9;background:#cef5d4}
+@media(max-width:480px){.pair-board[data-size="12"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.pair-flip{transition:none}}
