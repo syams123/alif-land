@@ -31,7 +31,7 @@ export function WelcomeAccount({onPlay}:{onPlay:()=>void}){
    <span className="welcome-tag">AKUN ORANG TUA / WALI</span>
    <h2 id="welcome-auth-title">{mode==='register'?'Daftar di Alif Land':'Masuk ke Alif Land'}</h2>
    <p>{mode==='register'?'Gunakan akun Google orang tua. Profil dibuat saat pertama kali masuk.'}</p>
-   {cloudReady?<><label className="welcome-consent"><input type="checkbox" checked={allowed} onChange={event=>setAllowed(event.target.checked)}/> Saya orang tua/wali dan mengizinkan penyimpanan progres online.</label>
+   {cloudReady?<><label className="welcome-consent"><input type="checkbox" checked={allowed} onChange={event=>setAllowed(event.target.checked)}/> Saya orang tua/wali dan mengizinkan sinkronisasi petualangan secara online.</label>
    <button className="welcome-google" disabled={!allowed||busy} onClick={()=>void google()}>{busy?'Menghubungkan…':mode==='register'?'Daftar dengan Google':'Masuk dengan Google'}</button></>:<p>Login online belum tersedia. Kamu tetap bisa bermain sebagai tamu.</p>}
    <p role="status" aria-live="polite">{status}</p>
   </dialog>
